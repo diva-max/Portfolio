@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diva Rizky Azzami — Portofolio IT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4;color:#111;overflow-x:hidden}
+
+/* NAV */
+nav{padding:0 2rem;height:58px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #eeede9;position:sticky;top:0;z-index:100}
+.nav-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:#111;display:flex;align-items:center;gap:4px}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:#e8401c;display:inline-block}
+.nav-links{display:flex;gap:1.8rem}
+.nav-links a{font-size:12px;font-weight:500;color:#999;text-decoration:none;transition:color .2s;letter-spacing:0.2px}
+.nav-links a:hover{color:#111}
+
+/* HERO */
+.hero{background:#111;color:#fff;padding:5.5rem 2rem 4.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,64,28,0.18) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:30%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,64,28,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:940px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,64,28,0.15);border:1px solid rgba(232,64,28,0.3);color:#ff8060;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:1.6rem}
+.hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.6rem,5.5vw,4rem);font-weight:800;line-height:1.02;margin-bottom:1rem;letter-spacing:-0.03em}
+.hero h1 .accent{color:#e8401c}
+.hero-desc{font-size:14.5px;color:#bbb;line-height:1.85;max-width:480px;margin-bottom:2rem}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem}
+.chip{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#ccc;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);padding:5px 13px;border-radius:999px;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22)}
+.chip i{font-size:13px;color:#e8401c}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-primary{background:#e8401c;color:#fff;padding:12px 26px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .2s,transform .15s}
+.btn-primary:hover{background:#cc3417;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:#fff;padding:12px 26px;border-radius:10px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,0.2);display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,transform .15s}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);transform:translateY(-1px)}
+
+/* AVATAR */
+.hero-avatar{flex-shrink:0;position:relative}
+.avatar-wrap{width:160px;height:160px;border-radius:24px;background:linear-gradient(145deg,#2a2a2a,#1a1a1a);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.avatar-wrap svg{opacity:0.35}
+.avatar-label{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:#e8401c;color:#fff;font-size:10px;font-weight:700;padding:4px 14px;border-radius:999px;white-space:nowrap;letter-spacing:0.4px}
+
+/* STATS */
+.stats-strip{background:#e8401c;padding:1.6rem 2rem}
+.stats-inner{max-width:940px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+.stat{text-align:center;padding:0.4rem}
+.stat-n{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;color:#fff;line-height:1}
+.stat-l{font-size:10.5px;color:rgba(255,255,255,0.72);font-weight:500;margin-top:4px;text-transform:uppercase;letter-spacing:0.6px}
+
+/* LAYOUT */
+.wrap{max-width:940px;margin:0 auto;padding:0 2rem}
+section{padding:4rem 0}
+.divider{height:1px;background:#eceae6}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
+.sec-hd-tag{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#fff;background:#111;padding:5px 14px;border-radius:999px}
+.sec-hd .ln{flex:1;height:1px;background:#e8e6e2}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-card{background:#fff;border-radius:18px;padding:1.6rem;border:1px solid #eeede9;transition:border-color .2s,transform .2s,box-shadow .2s}
+.about-card:hover{border-color:#e8401c;transform:translateY(-3px);box-shadow:0 8px 24px rgba(232,64,28,0.08)}
+.about-card-icon{width:42px;height:42px;border-radius:12px;background:#fff5f3;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.about-card-icon i{font-size:21px;color:#e8401c}
+.about-card h3{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:700;color:#111;margin-bottom:6px}
+.about-card p{font-size:12.5px;color:#888;line-height:1.75}
+
+/* SKILLS */
+.skills-section{background:#fff;border-radius:20px;padding:2rem;border:1px solid #eeede9;margin-top:1.5rem}
+.skills-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#aaa;margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12px;font-weight:500;color:#333;background:#f5f4f0;border:1px solid #eae8e4;padding:5px 14px;border-radius:999px;transition:background .15s,color .15s,border-color .15s,transform .15s;cursor:default}
+.tag:hover{background:#111;color:#fff;border-color:#111;transform:scale(1.04)}
+
+/* EXP */
+.exp-list{display:flex;flex-direction:column;gap:12px}
+.exp-card{background:#fff;border-radius:18px;padding:1.5rem 1.7rem;border:1px solid #eeede9;display:grid;grid-template-columns:130px 1fr;gap:1.5rem;transition:border-color .2s,transform .2s,box-shadow .2s}
+.exp-card:hover{border-color:#e8401c;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,64,28,0.07)}
+.exp-date{font-size:11px;font-weight:700;color:#e8401c;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-family:'Sora',sans-serif}
+.exp-company{font-size:11.5px;color:#aaa;font-weight:500}
+.exp-role{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#111;margin-bottom:3px}
+.exp-org{font-size:12px;color:#999;margin-bottom:10px}
+.exp-pts{list-style:none;padding:0}
+.exp-pts li{font-size:12.5px;color:#666;padding:3px 0 3px 16px;position:relative;line-height:1.65}
+.exp-pts li::before{content:'▸';position:absolute;left:0;color:#e8401c;font-size:10px;top:5px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.exp-tag{font-size:10.5px;background:#f5f4f0;border:1px solid #eae8e4;color:#666;padding:3px 10px;border-radius:999px}
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.edu-card{background:#fff;border-radius:18px;padding:1.5rem;border:1px solid #eeede9;transition:border-color .2s,transform .2s}
+.edu-card:hover{border-color:#111;transform:translateY(-2px)}
+.edu-card.featured{border-color:#111;background:#111;color:#fff}
+.edu-card.featured .edu-school,.edu-card.featured .edu-detail,.edu-card.featured .edu-ta{color:#777}
+.edu-icon{width:38px;height:38px;border-radius:10px;background:#f5f4f0;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.edu-card.featured .edu-icon{background:rgba(255,255,255,0.08)}
+.edu-icon i{font-size:19px;color:#111}
+.edu-card.featured .edu-icon i{color:#fff}
+.edu-deg{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;margin-bottom:3px}
+.edu-school{font-size:12px;color:#999;margin-bottom:4px}
+.edu-detail{font-size:12px;color:#999}
+.edu-ta{font-size:11.5px;color:#888;font-style:italic;margin-top:8px;line-height:1.6;border-left:2px solid rgba(232,64,28,0.5);padding-left:10px}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:#e8401c;color:#fff;padding:3px 12px;border-radius:999px;margin-top:10px;letter-spacing:0.4px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proj-card{background:#fff;border-radius:18px;border:1px solid #eeede9;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.proj-card:hover{border-color:#e8401c;transform:translateY(-3px);box-shadow:0 10px 28px rgba(232,64,28,0.09)}
+.proj-thumb{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.proj-thumb-1{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
+.proj-thumb-2{background:linear-gradient(135deg,#0d2137 0%,#1a4a5c 50%,#0e7490 100%)}
+.proj-thumb-3{background:linear-gradient(135deg,#1a0a2e 0%,#2d1b69 50%,#553c9a 100%)}
+.proj-thumb-4{background:linear-gradient(135deg,#1a2e0a 0%,#2d5016 50%,#4a8022 100%)}
+.proj-thumb i{font-size:40px;color:rgba(255,255,255,0.25);position:absolute}
+.proj-thumb-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,rgba(255,255,255,0.05) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,0.05) 0%,transparent 50%)}
+.proj-body{padding:1.2rem 1.4rem}
+.proj-title{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:700;color:#111;margin-bottom:5px}
+.proj-desc{font-size:12px;color:#888;line-height:1.7;margin-bottom:10px}
+.proj-stack{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.proj-stack span{font-size:10.5px;background:#f5f4f0;border:1px solid #eae8e4;color:#555;padding:2px 9px;border-radius:999px}
+.proj-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#e8401c;text-decoration:none;transition:gap .15s}
+.proj-link:hover{gap:8px}
+
+/* EVENT EXPERIENCE */
+.event-list{display:flex;flex-direction:column;gap:10px}
+.event-card{background:#fff;border-radius:16px;padding:1.2rem 1.5rem;border:1px solid #eeede9;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;transition:border-color .2s,transform .2s,box-shadow .2s}
+.event-card:hover{border-color:#e8401c;transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,64,28,0.07)}
+.event-num{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#f0ede8;min-width:36px}
+.event-main{}
+.event-title{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:700;color:#111;margin-bottom:5px}
+.event-desc{font-size:12px;color:#888;line-height:1.55}
+.event-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.event-role-badge{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;letter-spacing:0.3px}
+.event-role-badge.panitia{background:#fff5f3;color:#e8401c;border:1px solid rgba(232,64,28,0.2)}
+.event-role-badge.peserta{background:#f0f7ff;color:#3b82f6;border:1px solid rgba(59,130,246,0.2)}
+.event-role-badge.sc{background:#f5f0ff;color:#7c3aed;border:1px solid rgba(124,58,237,0.2)}
+.event-role-badge.ketua{background:#fff8e6;color:#d97706;border:1px solid rgba(217,119,6,0.2)}
+.event-year{font-size:11px;font-weight:700;color:#aaa;white-space:nowrap;font-family:'Sora',sans-serif;align-self:flex-start;padding-top:2px}
+
+
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.award-card{border-radius:18px;padding:1.4rem;border:1px solid #eeede9;background:#fff;transition:border-color .2s,transform .2s,box-shadow .2s;cursor:default}
+.award-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+.award-card.gold{border-color:#f59e0b}
+.award-card.gold:hover{background:#fffbeb}
+.award-card.cert{border-color:#6366f1}
+.award-card.cert:hover{background:#f5f3ff}
+.award-ico{font-size:24px;margin-bottom:10px}
+.award-t{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#111;line-height:1.4}
+.award-o{font-size:11px;color:#999;margin-top:5px}
+
+/* ORG */
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.5rem}
+.org-card{background:#fff;border-radius:14px;padding:1.1rem 1.4rem;border:1px solid #eeede9;transition:border-color .2s,transform .2s}
+.org-card:hover{border-color:#111;transform:translateY(-2px)}
+.org-t{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#111;margin-bottom:3px}
+.org-r{font-size:12px;color:#e8401c;font-weight:600;margin-bottom:4px}
+.org-d{font-size:11px;color:#aaa}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
+.contact-card{display:flex;align-items:center;gap:12px;padding:1.1rem 1.4rem;background:#fff;border:1px solid #eeede9;border-radius:18px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.contact-card:hover{border-color:#e8401c;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,64,28,0.08)}
+.contact-ico{width:40px;height:40px;border-radius:12px;background:#f5f4f0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.contact-card:hover .contact-ico{background:#e8401c}
+.contact-card:hover .contact-ico i{color:#fff}
+.contact-ico i{font-size:19px;color:#999;transition:color .2s}
+.c-lbl{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+.c-val{font-size:12px;color:#111;font-weight:500;margin-top:2px}
+
+footer{background:#111;color:#666;padding:2.5rem 2rem;text-align:center;font-size:12px}
+footer span{color:#e8401c;font-weight:600}
+footer a{color:#888;text-decoration:none;transition:color .2s}
+footer a:hover{color:#e8401c}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-inner > *{animation:fadeUp 0.55s ease both}
+.hero-badge{animation-delay:0.05s}
+.hero h1{animation-delay:0.15s}
+.hero-desc{animation-delay:0.22s}
+.hero-chips{animation-delay:0.28s}
+.hero-btns{animation-delay:0.34s}
+.hero-avatar{animation-delay:0.2s}
+
+@media(max-width:640px){
+  .about-grid,.edu-grid,.org-grid,.proj-grid{grid-template-columns:1fr}
+  .exp-card{grid-template-columns:1fr}
+  .awards-grid{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:0}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-avatar{display:none}
+  .hero h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Diva<span class="nav-dot"></span></span>
+  <div class="nav-links">
+    <a href="#about">Tentang</a>
+    <a href="#exp">Pengalaman</a>
+    <a href="#projects">Proyek</a>
+    <a href="#edu">Pendidikan</a>
+    <a href="#committee">Event</a>
+    <a href="#awards">Penghargaan</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><i class="ti ti-map-pin"></i> Karawang, Jawa Barat</div>
+      <h1>Diva Rizky<br><span class="accent">Azzami.</span></h1>
+      <p class="hero-desc">IT Professional & Sarjana Sistem Informasi — berpengalaman di IT Support, pengembangan web, database, dan MIS. Cum Laude IPK 3,82 dengan 4 proyek nyata dan rekam jejak kepanitiaan yang solid.</p>
+      <div class="hero-chips">
+        <span class="chip"><i class="ti ti-phone"></i>0878-8402-4966</span>
+        <span class="chip"><i class="ti ti-mail"></i>divarizkyazzami7@gmail.com</span>
+        <span class="chip"><i class="ti ti-brand-linkedin"></i>LinkedIn</span>
+        <span class="chip"><i class="ti ti-brand-github"></i>GitHub</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn-primary" href="https://drive.google.com/drive/folders/1dQcKMWlZDC2u_4go_wCuqzwbtPNmolcs" target="_blank"><i class="ti ti-folder"></i>Sertifikat & Portofolio</a>
+        <a class="btn-ghost" href="mailto:divarizkyazzami7@gmail.com"><i class="ti ti-mail"></i>Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-wrap">
+        <!-- Ganti dengan tag <img src="foto-anda.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="30" r="18" fill="white"/>
+          <ellipse cx="40" cy="72" rx="30" ry="20" fill="white"/>
+        </svg>
+        <div class="avatar-label">Tambah Foto</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-n">3,82</div><div class="stat-l">IPK Cum Laude</div></div>
+    <div class="stat"><div class="stat-n">4+</div><div class="stat-l">Pengalaman IT</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Proyek Nyata</div></div>
+    <div class="stat"><div class="stat-n">10</div><div class="stat-l">Event</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="about">
+  <div class="sec-hd"><span class="sec-hd-tag">Tentang</span><div class="ln"></div></div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-icon"><i class="ti ti-device-desktop"></i></div>
+      <h3>IT Support & Infrastruktur</h3>
+      <p>Berpengalaman instalasi OS, konfigurasi VLAN, troubleshooting jaringan, serta perawatan & upgrade perangkat di lingkungan industri manufaktur (PT Sharp Electronics).</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon"><i class="ti ti-database"></i></div>
+      <h3>Database & Sistem Informasi</h3>
+      <p>Merancang dan mengelola database MySQL untuk sistem keanggotaan koperasi, memastikan keandalan data, relasi tabel, dan keamanan akses secara berkelanjutan.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon"><i class="ti ti-world"></i></div>
+      <h3>Pengembangan Website</h3>
+      <p>Membangun website institusi dan landing page menggunakan HTML, CSS, PHP, dan JavaScript. Peraih Juara 1 Web Design kompetisi tingkat universitas tahun 2023.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon"><i class="ti ti-chart-bar"></i></div>
+      <h3>Analitik & Machine Learning</h3>
+      <p>Riset menggunakan Python & Naive Bayes untuk analisis sentimen komentar pengguna pada aplikasi Siwaslu — akurasi klasifikasi 89% pada dataset 1.200 komentar.</p>
+    </div>
+  </div>
+  <div class="skills-section">
+    <p class="skills-title">Keahlian Teknis</p>
+    <div class="tags">
+      <!-- Programming & Web -->
+      <span class="tag">HTML / CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">PHP</span>
+      <span class="tag">Python</span>
+      <span class="tag">MySQL</span>
+      <!-- IT Support & Infra -->
+      <span class="tag">IT Support</span>
+      <span class="tag">Windows Server</span>
+      <span class="tag">VMware / Virtualisasi</span>
+      <span class="tag">VLAN & LAN Config</span>
+      <span class="tag">Backup & Restore</span>
+      <!-- Data & Tools -->
+      <span class="tag">Naive Bayes / ML</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Dapodik & Arkas</span>
+      <span class="tag">Manajemen Database</span>
+      <span class="tag">Analisis Data</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="exp">
+  <div class="sec-hd"><span class="sec-hd-tag">Pengalaman</span><div class="ln"></div></div>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div><div class="exp-date">Sep – Des 2025</div><div class="exp-company">PUSKOPKAR</div></div>
+      <div>
+        <div class="exp-role">IT Staff</div>
+        <div class="exp-org">Pusat Koperasi Karawang</div>
+        <ul class="exp-pts">
+          <li>Membangun dan mengelola website resmi PUSKOPKAR menggunakan PHP & MySQL, meningkatkan visibilitas digital organisasi.</li>
+          <li>Merancang skema database keanggotaan koperasi untuk 500+ anggota, memastikan integritas dan keamanan data.</li>
+          <li>Melakukan pemeliharaan rutin, pembaruan sistem, serta penerapan backup otomatis untuk mencegah kehilangan data.</li>
+        </ul>
+        <div class="exp-tags"><span>PHP</span><span>MySQL</span><span>HTML/CSS</span><span>Database Design</span></div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div><div class="exp-date">Sep – Des 2023</div><div class="exp-company">PT Sharp</div></div>
+      <div>
+        <div class="exp-role">Internship IT Support</div>
+        <div class="exp-org">PT Sharp Electronics Indonesia</div>
+        <ul class="exp-pts">
+          <li>Mengonfigurasi 30+ workstation dengan VLAN, manajemen IP, dan kebijakan keamanan jaringan di lingkungan manufaktur skala besar.</li>
+          <li>Mengelola virtualisasi server dengan VMware dan menjalankan prosedur backup & restore untuk meminimalkan risiko downtime.</li>
+          <li>Melakukan perawatan dan upgrade perangkat komputer, printer, serta software di seluruh departemen produksi.</li>
+        </ul>
+        <div class="exp-tags"><span>Windows Server</span><span>VMware</span><span>VLAN</span><span>Troubleshooting</span><span>Hardware</span></div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div><div class="exp-date">Sep 2022 – Mar 2023</div><div class="exp-company">UBP Karawang</div></div>
+      <div>
+        <div class="exp-role">Asisten Laboratorium</div>
+        <div class="exp-org">Universitas Buana Perjuangan Karawang</div>
+        <ul class="exp-pts">
+          <li>Mendampingi 60+ mahasiswa per semester dalam praktikum pemrograman (Python, Java) dan jaringan komputer.</li>
+          <li>Menyusun 4 modul praktikum dan mengoreksi tugas/laporan secara berkala untuk memastikan pemahaman materi.</li>
+        </ul>
+        <div class="exp-tags"><span>Python</span><span>Java</span><span>Jaringan Komputer</span><span>Teaching</span></div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div><div class="exp-date">Jul 2019 – Apr 2022</div><div class="exp-company">Pos PAUD</div></div>
+      <div>
+        <div class="exp-role">Operator Sekolah</div>
+        <div class="exp-org">Pos PAUD Bambu Ceria</div>
+        <ul class="exp-pts">
+          <li>Input dan validasi data Dapodik PAUD serta pelaporan anggaran BOP melalui sistem Arkas secara akurat dan tepat waktu.</li>
+          <li>Mengelola database guru, tenaga kependidikan, dan dokumen kelembagaan secara digital.</li>
+        </ul>
+        <div class="exp-tags"><span>Dapodik</span><span>Arkas</span><span>Data Entry</span><span>Excel</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="projects">
+  <div class="sec-hd"><span class="sec-hd-tag">Proyek</span><div class="ln"></div></div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-1">
+        <div class="proj-thumb-pattern"></div>
+        <i class="ti ti-map-pin"></i>
+      </div>
+      <div class="proj-body">
+        <div class="proj-title">Website Desa Dawuan Barat</div>
+        <div class="proj-desc">Website resmi Pemerintah Desa Dawuan Barat, Kec. Cikampek — menuju Desa Digital. Fitur: layanan administrasi cepat, pengumuman, berita desa, statistik penduduk, galeri, dan peta wilayah.</div>
+        <div class="proj-stack"><span>HTML/CSS</span><span>JavaScript</span><span>Playfair Display</span><span>Responsive</span></div>
+        <a class="proj-link" href="#"><i class="ti ti-external-link"></i> Lihat Website →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-2">
+        <div class="proj-thumb-pattern"></div>
+        <i class="ti ti-building-community"></i>
+      </div>
+      <div class="proj-body">
+        <div class="proj-title">Website Pusat Koperasi Karyawan</div>
+        <div class="proj-desc">Website resmi PUSKOPKAR Kabupaten Karawang. Menampilkan layanan Simpan Pinjam, Kredit Perumahan, Konsultasi Koperasi, Layanan Kesehatan, berita RAT, dan pengumuman program anggota.</div>
+        <div class="proj-stack"><span>HTML/CSS</span><span>JavaScript</span><span>Playfair Display</span><span>DM Sans</span></div>
+        <a class="proj-link" href="#"><i class="ti ti-external-link"></i> Lihat Website →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-3">
+        <div class="proj-thumb-pattern"></div>
+        <i class="ti ti-clipboard-list"></i>
+      </div>
+      <div class="proj-body">
+        <div class="proj-title">Sistem Inventori Aset PT Sharp Electronics Indonesia</div>
+        <div class="proj-desc">MIS berbasis web dengan 7 modul: Dashboard, Data Aset, Tambah Aset, Jadwal Pemeliharaan, Peminjaman, Laporan & Analitik, dan Manajemen Pengguna — lengkap dengan chart distribusi & notifikasi garansi.</div>
+        <div class="proj-stack"><span>JavaScript</span><span>IBM Plex Sans</span><span>MIS</span><span>Dashboard</span><span>CRUD</span></div>
+        <a class="proj-link" href="#"><i class="ti ti-brand-github"></i> Lihat Repository →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb proj-thumb-4">
+        <div class="proj-thumb-pattern"></div>
+        <i class="ti ti-users"></i>
+      </div>
+      <div class="proj-body">
+        <div class="proj-title">Website HIMASI UBP Karawang</div>
+        <div class="proj-desc">Website resmi Himpunan Mahasiswa Sistem Informasi UBP Karawang. Fitur: profil & struktur organisasi, program kerja, berita kegiatan, dan halaman kontak dengan desain modern bertema biru.</div>
+        <div class="proj-stack"><span>HTML/CSS</span><span>JavaScript</span><span>Syne</span><span>DM Sans</span><span>UI/UX</span></div>
+        <a class="proj-link" href="#"><i class="ti ti-external-link"></i> Lihat Website →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="edu">
+  <div class="sec-hd"><span class="sec-hd-tag">Pendidikan</span><div class="ln"></div></div>
+  <div class="edu-grid">
+    <div class="edu-card featured">
+      <div class="edu-icon"><i class="ti ti-school"></i></div>
+      <div class="edu-deg">S1 Sistem Informasi</div>
+      <div class="edu-school">Universitas Buana Perjuangan Karawang</div>
+      <div class="edu-detail">2021 – 2025 &nbsp;·&nbsp; IPK 3,82 / 4,00</div>
+      <div class="edu-ta">"Analysis of User Comment Sentiment on the Siwaslu Application Using the Naive Bayes Method"</div>
+      <span class="badge">Cum Laude</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon"><i class="ti ti-device-desktop"></i></div>
+      <div class="edu-deg">Teknik Komputer & Jaringan</div>
+      <div class="edu-school">SMK Negeri Pertanian Karawang</div>
+      <div class="edu-detail">2016 – 2019</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="committee">
+  <div class="sec-hd"><span class="sec-hd-tag">Event Experience</span><div class="ln"></div></div>
+  <div class="event-list">
+
+    <div class="event-card">
+      <div class="event-num">01</div>
+      <div class="event-main">
+        <div class="event-title">Seminar Fakultas Ilmu Komputer</div>
+        <div class="event-desc">Fakultas Ilmu Komputer UBP Karawang — memimpin seluruh perencanaan dan pelaksanaan seminar tingkat fakultas, koordinasi pembicara, teknis acara, hingga pelaporan kegiatan.</div>
+        <div class="event-meta">
+          <span class="event-role-badge ketua">Ketua Pelaksana</span>
+        </div>
+      </div>
+      <div class="event-year">2024</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">02</div>
+      <div class="event-main">
+        <div class="event-title">Seminar Fakultas Ilmu Komputer</div>
+        <div class="event-desc">Fakultas Ilmu Komputer UBP Karawang — berperan sebagai pengarah strategis kegiatan seminar, memastikan arah dan standar pelaksanaan sesuai tujuan program fakultas.</div>
+        <div class="event-meta">
+          <span class="event-role-badge sc">Steering Committee (SC)</span>
+        </div>
+      </div>
+      <div class="event-year">2023</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">03</div>
+      <div class="event-main">
+        <div class="event-title">Inaugurasi Fakultas Ilmu Komputer</div>
+        <div class="event-desc">Fakultas Ilmu Komputer UBP Karawang — menjadi bagian SC dalam penyelenggaraan inaugurasi resmi fakultas, mengawasi alur konsep dan standar protokol acara.</div>
+        <div class="event-meta">
+          <span class="event-role-badge sc">Steering Committee (SC)</span>
+        </div>
+      </div>
+      <div class="event-year">2023</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">04</div>
+      <div class="event-main">
+        <div class="event-title">Softskill Fakultas Ilmu Komputer</div>
+        <div class="event-desc">Fakultas Ilmu Komputer UBP Karawang — mengelola rundown dan alur teknis acara pengembangan softskill mahasiswa, sekaligus tampil sebagai Master of Ceremony.</div>
+        <div class="event-meta">
+          <span class="event-role-badge panitia">Sie Acara</span>
+          <span class="event-role-badge panitia">MC</span>
+        </div>
+      </div>
+      <div class="event-year">2023</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">05</div>
+      <div class="event-main">
+        <div class="event-title">Pengabdian Kepada Masyarakat</div>
+        <div class="event-desc">Universitas Buana Perjuangan Karawang — bertanggung jawab atas kelancaran acara PKM di lapangan dan memandu jalannya program pengabdian kepada masyarakat.</div>
+        <div class="event-meta">
+          <span class="event-role-badge panitia">Sie Acara</span>
+          <span class="event-role-badge panitia">MC</span>
+        </div>
+      </div>
+      <div class="event-year">2023</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">06</div>
+      <div class="event-main">
+        <div class="event-title">Kecendikiawanan Sosial</div>
+        <div class="event-desc">Universitas Buana Perjuangan Karawang — mengoordinasikan teknis penyelenggaraan kegiatan bertema kepedulian sosial dan keilmuan, memastikan agenda berjalan sesuai jadwal.</div>
+        <div class="event-meta">
+          <span class="event-role-badge panitia">Sie Acara</span>
+        </div>
+      </div>
+      <div class="event-year">2022</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">07</div>
+      <div class="event-main">
+        <div class="event-title">Program Kreativitas Mahasiswa (PKM)</div>
+        <div class="event-desc">Universitas Buana Perjuangan Karawang — berpartisipasi aktif dalam program PKM Kemendikbud sebagai anggota tim, mengembangkan ide kreatif di bidang teknologi informasi.</div>
+        <div class="event-meta">
+          <span class="event-role-badge peserta">Peserta</span>
+        </div>
+      </div>
+      <div class="event-year">2022</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">08</div>
+      <div class="event-main">
+        <div class="event-title">Latihan Dasar Kepemimpinan Mahasiswa</div>
+        <div class="event-desc">Yonif Para Raider 305 — mengikuti pelatihan kepemimpinan intensif berbasis militer untuk membangun karakter, kedisiplinan, dan jiwa kepemimpinan mahasiswa.</div>
+        <div class="event-meta">
+          <span class="event-role-badge peserta">Peserta</span>
+        </div>
+      </div>
+      <div class="event-year">2022</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">09</div>
+      <div class="event-main">
+        <div class="event-title">Inaugurasi Fakultas Ilmu Komputer</div>
+        <div class="event-desc">Fakultas Ilmu Komputer UBP Karawang — mengikuti prosesi inaugurasi resmi sebagai mahasiswa Fakultas Ilmu Komputer UBP Karawang.</div>
+        <div class="event-meta">
+          <span class="event-role-badge peserta">Peserta</span>
+        </div>
+      </div>
+      <div class="event-year">2021</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-num">10</div>
+      <div class="event-main">
+        <div class="event-title">Seminar BPPTIK</div>
+        <div class="event-desc">Balai Pelatihan dan Pengembangan Teknologi Informasi dan Komunikasi (BPPTIK) Kemkominfo — mengikuti seminar nasional di bidang teknologi informasi dan komunikasi.</div>
+        <div class="event-meta">
+          <span class="event-role-badge peserta">Peserta</span>
+        </div>
+      </div>
+      <div class="event-year">2023</div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="awards">
+  <div class="sec-hd"><span class="sec-hd-tag">Penghargaan</span><div class="ln"></div></div>
+  <div class="awards-grid">
+    <div class="award-card gold">
+      <div class="award-ico">🏆</div>
+      <div class="award-t">Juara 1 Web Design</div>
+      <div class="award-o">Pekan Raya SI UBP Karawang · 2023</div>
+    </div>
+    <div class="award-card gold">
+      <div class="award-ico">✍️</div>
+      <div class="award-t">Juara Lomba Cipta Puisi</div>
+      <div class="award-o">Ruang Berkarya Indonesia</div>
+    </div>
+    <div class="award-card gold">
+      <div class="award-ico">📖</div>
+      <div class="award-t">Juara Lomba Cipta Cerpen</div>
+      <div class="award-o">Ruang Berkarya Indonesia</div>
+    </div>
+    <div class="award-card cert" style="border-color:#10b981">
+      <div class="award-ico">🎓</div>
+      <div class="award-t">Beasiswa Karawang Cerdas</div>
+      <div class="award-o">Pemerintah Kab. Karawang · Penerima</div>
+    </div>
+    <div class="award-card cert">
+      <div class="award-ico">©️</div>
+      <div class="award-t">Hak Kekayaan Intelektual</div>
+      <div class="award-o">Sertifikat Hak Cipta · DJKI Kemenkumham</div>
+    </div>
+    <div class="award-card cert" style="border-color:#f97316">
+      <div class="award-ico">🛠️</div>
+      <div class="award-t">Pelatihan Laravel 9</div>
+      <div class="award-o">Dasar-Dasar Laravel 9 · Bersertifikat</div>
+    </div>
+    <div class="award-card cert">
+      <div class="award-ico">📜</div>
+      <div class="award-t">Sertifikasi EnglishScore</div>
+      <div class="award-o">British Council · 2025</div>
+    </div>
+    <div class="award-card cert" style="border-color:#0ea5e9">
+      <div class="award-ico">🎓</div>
+      <div class="award-t">Lulusan Cum Laude</div>
+      <div class="award-o">UBP Karawang · IPK 3,82 · 2025</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <div class="sec-hd"><span class="sec-hd-tag">Organisasi</span><div class="ln"></div></div>
+    <div class="org-grid">
+      <div class="org-card">
+        <div class="org-t">KNPI Karawang</div>
+        <div class="org-r">Anggota Bid. Organisasi & Keanggotaan</div>
+        <div class="org-d">Mei 2025 – Sekarang</div>
+      </div>
+      <div class="org-card">
+        <div class="org-t">Ikatan Mahasiswa Muhammadiyah</div>
+        <div class="org-r">Ketua Bid. Riset & Pengembangan Keilmuan</div>
+        <div class="org-d">Des 2023 – Sekarang</div>
+      </div>
+      <div class="org-card">
+        <div class="org-t">BEM Fakultas Ilmu Komputer</div>
+        <div class="org-r">Wakil Ketua Umum</div>
+        <div class="org-d">Jan – Des 2024</div>
+      </div>
+      <div class="org-card">
+        <div class="org-t">Himpunan Mahasiswa SI</div>
+        <div class="org-r">Anggota Hubungan Mahasiswa</div>
+        <div class="org-d">Sep 2022 – Des 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider"></div>
+<div class="wrap">
+<section id="kontak">
+  <div class="sec-hd"><span class="sec-hd-tag">Kontak</span><div class="ln"></div></div>
+  <div class="contact-grid">
+    <a class="contact-card" href="tel:+6287884024966">
+      <div class="contact-ico"><i class="ti ti-phone"></i></div>
+      <div><div class="c-lbl">Telepon</div><div class="c-val">0878-8402-4966</div></div>
+    </a>
+    <a class="contact-card" href="mailto:divarizkyazzami7@gmail.com">
+      <div class="contact-ico"><i class="ti ti-mail"></i></div>
+      <div><div class="c-lbl">Email</div><div class="c-val">divarizkyazzami7@gmail.com</div></div>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/divarizkyazzami" target="_blank">
+      <div class="contact-ico"><i class="ti ti-brand-linkedin"></i></div>
+      <div><div class="c-lbl">LinkedIn</div><div class="c-val">Diva Rizky Azzami</div></div>
+    </a>
+    <a class="contact-card" href="https://github.com/" target="_blank">
+      <div class="contact-ico"><i class="ti ti-brand-github"></i></div>
+      <div><div class="c-lbl">GitHub</div><div class="c-val">github.com/divarizky</div></div>
+    </a>
+    <a class="contact-card" href="https://drive.google.com/drive/folders/1dQcKMWlZDC2u_4go_wCuqzwbtPNmolcs" target="_blank">
+      <div class="contact-ico"><i class="ti ti-folder-open"></i></div>
+      <div><div class="c-lbl">Portofolio Drive</div><div class="c-val">Sertifikat & Dokumen</div></div>
+    </a>
+  </div>
+</section>
+</div>
+
+<footer>
+  © 2025 <span>Diva Rizky Azzami</span> · Karawang, Jawa Barat
+  <span style="margin:0 8px;color:#333">·</span>
+  <a href="mailto:divarizkyazzami7@gmail.com">divarizkyazzami7@gmail.com</a>
+</footer>
+
+</body>
+</html>
